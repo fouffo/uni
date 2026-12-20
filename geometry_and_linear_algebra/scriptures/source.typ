@@ -1,4 +1,4 @@
-#set page(paper: "a5" /* not rich enough to use full pages for ts*/, margin: (x: 1cm, y: 1.5cm))
+#set page(paper: "a5" /* not rich enough to use full pages for ts*/, margin: (outside: 1cm, inside: 2cm, y: 1.5cm))
 #set text(font: "New Computer Modern") // LaTeX looking font
 #set par(
   justify: true,
@@ -9,7 +9,7 @@
 #text(
   size: 3em,
   weight: "bold",
-  "The GLA handbook"
+  "Linear Algebra\nfor dummies"
 ) \ \ \ \ \
 A condensed collection of information that would be useful in a Linear Algebra exam. \ \
 No clanker got to touch this at any point in the process. \ \ \ \ \
@@ -192,8 +192,109 @@ If within a commutative ring, there exists an inverse with respect to $times.o$:
 #align(center, $forall a in A bar.v a != 0_A exists a^(-1) in A bar.v a times.o a^(-1) = u$)
 Then $(A, plus.o, times.o)$ is a *field*.
 
-
 = Vector spaces
+== Geometric vectors 
+A *vector* $accent(v, arrow)$ is an *oriented segment*. It is identified by it's *direction* (the line it lays on), it's *modulus* (the length) and it's *versus* (which way it points). \
+The *modulus* of a vector is a *real number* $gt.eq 0$. A vector with a *modulus of zero* is referred to as "null" or *"zero" vector* and it is indicated with $0$. Zero vectors don't have a defined direction or modulus. \ \
+
+Let's consider actual vectors: let $V^1_O, V^2_O$ and $V^3_O$ be the sets of vectors applied in a point O on, respectively, a line, a plane and a space.
+
+=== Vector sum
+We can define a sum operation between vectors as follows:
+- $forall accent(v, arrow), accent(w, arrow) in V^1_O$ as the vector that has the *same versus as the longest* between $accent(v, arrow)$ and $accent(w, arrow)$ and as *module* the *sum of their module* $| accent(v, arrow) | + | accent(w, arrow) |$ if they share the same verse *or it's difference* $| | accent(v, arrow) | - | accent(w, arrow) | |$ if their verse is opposite;
+- In $V^2_O$ and $V^3_O$ in the *same manner if* the two vectors have the *same direction*, *otherwise* through the *parallelogram rule* you can see in @parallelogram.
+#figure(
+  image("assets/parallelogram.jpg", width: 50%),
+  caption: [The rule o algo],
+) <parallelogram>
+You may notice that this makes $(V^i_O,+)$ a *commutative group* where the neutral element is the *zero vector* and the inverse of a vector is the same vector with the opposite verse (shocking, I know). \
+
+=== Multiplication by scalar
+We can define an external operation between vectors of $V^i_O$ and *scalars* (real numbers) called *multiplication by scalars*. \ \
+$forall accent(v, arrow) in V^i_O, forall a in RR$ we define $a accent(v, arrow)$ as the vector with the following properties:
+- same direction as $accent(v, arrow)$;
+- modulus equal to the product of the moduli $| a | | accent(v, arrow) |$;
+- versus identical to that of $accent(v, arrow)$ if $a gt 0$, opposite otherwise.
+
+=== Tuples 
+Let's now consider a very similar algebraic structure; sets which are defined as follows: \ \
+#align(center, $RR^n = { ( a_1, a_2, ..., a_n ) bar.v a_i in RR and i = 1, ..., n }$) \
+
+We can define sum and scalar multiplication in a similar manner to how we did for vectors, which is as follows: \
+#align(center, $forall ( a_1, ..., a_n), (b_1, ..., b_n) in RR^n, forall lambda in RR$)
+#align(center, $( a_1, ..., a_n ) + ( b_1, ..., b_n ) = ( a_1 + b_1, ..., a_n + b_n )$)
+#align(center, $lambda ( a_1, ..., a_n ) = ( lambda a_1, ..., lambda a_n )$)
+
+Without going into detail, this means that the algebraic structure $(RR^n, +)$ is a commutative group and it's scalar product is similar to that in $V^i_O$. \
+For this reason, from now on we will be referring to the elements of $RR^n$ as *vectors*, and to the algebraic structure $( RR^n, +, dot )$ as $RR^n$, but only using the arrow notation ($accent(v, arrow)$) with actual vectors in $V^i_O$.
+
+== Vector spaces
+Let $( V, + )$ be a commutative group that has a multiplication operation with elements of $RR$ that satisfies the following properties: \ \
+$forall v, w in V, forall alpha, beta in RR:$ \
+- $alpha ( v + w ) = alpha v + alpha w$
+- $( alpha + beta ) v = alpha v + beta v$
+- $( alpha beta ) v = alpha ( beta v )$
+- $1 v = v$
+V is said to be a *vector space* (on $RR$). \
+
+In every vector space, multiplying any vector by the scalar zero yields the neutral element of $( V, + )$. \
+#align(center, $forall v in V, 0 dot v = 0_V$)
+
+=== Linear combinations 
+Let $V$ be a vector space. Let $v_1, ..., v_s in V, a_1, ..., a_s in RR$. \
+Every expression of the type $a_1 v_1 + ... + a_s v_s$ is referred to as a *linear combination*.
+
+=== Generators 
+A set $G subset V$ is referred to as a *set of generators* (for the vector space $V$) if every $v in V$ can be written as a linear combination of elements of $G$. \
+Formally, if:
+#align(center, $forall v in V space exists space v_1, ..., v_s in G, a_1, ..., a_s in RR bar.v v = a_1 v_1 + ... + a_s v_s$)
+
+== Bases 
+=== Linear independence
+Some vectors $v_1, ..., v_s$ in a vector space $V$ are said to be linearly independent if the only linear combination which yields the zero vector is the one where each of their coefficients is null. \
+Formally if:
+#align(center, $a_1 v_1 + ... + a_s v_s = 0_V arrow.l.r.double a_1 = ... = a_s = 0$)
+
+=== Basis 
+A basis is a set of generators for a vector space that is made up entirely of linearly independent vectors. \
+If a vector space has one basis, then it has infinitely many, because that same basis with any of the vectors multiplied by a scalar is also a basis. \
+Any given vector can be created with a basis in a unique way. \
+Every vector space that contains more than just the zero vector has bases. \
+A basis is always larger or equal to in size to any set of linearly independent vectors within a vector space. \
+A set of linearly independent vectors can always be completed to be a basis. \
+All bases within a vector space have the same size. \
+
+=== The canonical basis 
+In the space $RR^n$, the vectors $e_1 = (1, ..., 0); ...; e_n = (0, ..., 1)$ make up a basis which we call *canonical basis* of $RR^n$ and indicate with $epsilon_n$.
+
+=== Dimensions
+If a vector space $V$ has a basis made up of $n$ elements, we say that $V$ has dimension $n$ and indicate that with $"dim" V = n$. \
+If $"dim" V = n$, $n$ will be the maximum number of linearly independent vectors that $V$ can have and every set of $n$ linearly independent vectors in $V$ will be a base for $V$.
+
+== Subspaces
+Let $V$ be a vector space; it's subset $W subset V$ is called a vector subspace if $W$ is a vector space with respect to the operations in $V$, which means that it must have a zero vector and every linear combination of elements within it must be part of the subset. \
+Formally, if: \
+#align(center, $0_V in W and forall w_1, w_2 in W, forall alpha, beta in RR, alpha w_1 + beta w_2 in W.$)
+
+If $V_1$ and $V_2$ are subspaces of $V$, their intersection $V_1 inter V_2$ is also a subspace of $V$.
+
+=== Generated subspaces
+Let $V$ be a vector space and $v_1, ..., v_s in V$. We call the following a generated subspace: \
+#align(center, $chevron.l v_1, ..., v_s chevron.r = { v in V bar.v exists space a_1, ..., a_s in RR bar.v v = a_1 v_1 + ... + a_s v_s }$)
+Obviously this makes ${v_1, ..., v_s}$ a set of generators for $chevron.l v_1, ..., v_s chevron.r$, but not necessarily a base, because it's not guaranteed that they are linearly independent. \
+
+=== Sum space
+Let $V_1, ..., V_s$ be subspaces of the vector space $V$. We call the following *sum space* of $V_1, ..., V_s$:
+#align(center, $V_1 + ... + V_s = { v in V bar.v exists space v_i in V_i, i = 1, ..., s bar.v v = v_1 + ... + v_s }.$)
+
+=== Grassman's formula 
+Let $V_1, V_2$ be subspaces of the vector space $V$. Then: \
+#align(center, $"dim" ( V_1 + V_2 ) = "dim" V_1 + "dim" V_2 - "dim" ( V_1 inter V_2 )$)
+
+=== Direct sum
+Let $V_1, V_2$ be suvspaces of a vector space $V$; if their intersection $V_1 inter V_2$ only contains the zero vector $0_V$, the sum space $V_1 + V_2$ is called *direct sum* of $V_1$ and $V_2$ and it is written as such: $V_1 plus.o V_2$. \
+As per Grassman's formula, the dimension of the direct sum is:
+#align(center, $"dim" V_1 plus.o V_2 = "dim" V_1 + "dim" V_2.$)
 
 = Matrices
 
