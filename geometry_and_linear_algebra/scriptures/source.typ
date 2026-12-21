@@ -297,6 +297,89 @@ As per Grassman's formula, the dimension of the direct sum is:
 #align(center, $"dim" V_1 plus.o V_2 = "dim" V_1 + "dim" V_2.$)
 
 = Matrices
+A *matrix* is a rectangular table of numbers. We generally identify them with capital letters such as $A$,$B$, and so on. \
+A matrix with $m$ rows and $n$ columns is referred to as an $m times n$ matrix. If it's elements are part of $RR$, we will say that it is part of $RR^(m,n)$ \
+Generic matrices are generally indicated as follows: \
+#align(center, [
+$A =
+  mat(
+    a_(1 1), dots, a_(1 n);
+    dots.v, dots.down, dots.v;
+    a_(m 1), dots, a_(m n)
+  )
+$])
+
+In $RR^(m, n)$, a summing operation is defined term by term as follows: \
+#align(center, $
+  mat(
+    a_(1 1), dots, a_(1 n);
+    dots.v, dots.down, dots.v;
+    a_(m 1), dots, a_(m n);
+  )
+  +
+  mat(
+    b_(1 1), dots, b_(1 n);
+    dots.v, dots.down, dots.v;
+    b_(m 1), dots, b_(m n);
+  )
+  =
+  mat(
+    a_(1 1) + b_(1 1), dots, a_(1 n) + b_(1 n);
+    dots.v, dots.down, dots.v;
+    a_(m 1) + b_(m 1), dots, a_(m n) + b_(m n);
+  )
+$)
+
+Scalar product between real numbers and $RR^(m, n)$ matrices satisfies all properties one would expect. \
+
+This makes $(RR^(m, n), +)$ an algebraic structure, a commutative group and $(RR^(m, n), +, dot)$ a vector space. \
+== Matrix transpose
+For each matrix $A = (a_(i j) in RR^(m, n))$ we define #super[t]$A = (a_(j i)) in RR^(n, m)$. Just think of symmetrically flipping the matrix around it's diagonal. \
+For simplicity, from now on I will be indicating$space ^t A$ as $A'$.
+
+== Matrix shapes
+- Null matrix: a matrix with all $a_(i j) = 0$, indicated with $O_(m, n) in RR^(m, n)$.;
+- Square matrix: a matrix with $n = m$;
+- Triangular matrix: knowing that the main diagonal of a matrix is made up of the elements in indices $(i, i)$, any matrix that has all zeroes above or below the main diagonal;
+  - Upper triangular when the zeroes are below the diagonal;
+  - Lower triangular when the zeroes are above the diagonal;
+- Diagonal matrix: when a matrix is simultaneously square, upper triangular and lower triangular;
+- Symmetrical matrix: when a matrix is identical to it's transpose. $A = A'$ (therefore must be a square matrix obv.)
+  - Antisymmetrical matrix: when a matrix is identical to the opposite of it's transpose. $A = -A'$
+
+== Rows and columns
+Every row of an $m times n$ matrix can be considered to be a $RR^n$ vector, same with columns and $RR^m$. \
+Let $A in RR^(m, n)$, let $R_1, ..., R_m in RR^n$ be the vectors made from it's rows and $C_1, ..., C_n in RR^m$ be those made from it's columns. \
+- The *space of the rows* of $A$ is said to be he vector subspace $R(A) = chevron.l R_1, ..., R_m chevron.r subset.eq RR^n$
+- The *space of the columns* of $A$ is said to be he vector subspace $C(A) = chevron.l C_1, ..., C_n chevron.r subset.eq RR^m$
+
+== Matrix product
+Given two matrices, say, $A$ and $B$, we can multiply them to get a matrix $C$ if the number of columns of the first one is the same as the number of rows of the second one.
+Each element $c_(i j)$ of such matrix $C$ should be found as follows:
+#align(center, $
+  c_(i j) = (a_(i 1), ..., a_(i n)) dot mat(b_(1 j); dots.v; b_(n j)) = (a_(i 1) b_(1 j) + ... + a_(i n) b_(n j)) = sum_(k = 1)^n a_(i k) b_(k j).
+$)
+Matrix product is associative and distributive.\
+
+== The ring of square matrices
+While generally matrix multiplication is an outer operation, with square matrices it is a function of type $RR^(n,n) times RR^(n,n) arrow RR^(n,n)$, therefore $(RR^(n,n), dot)$ is an algebraic structure. \
+In $(RR^(n,n), dot)$ we have a neutral element, and that element is called the *identity matrix*. The identity matrix is filled with zeroes, except for the diagonal which is made up of ones. It's formal definition is the following:
+#align(center, $I_n = D_(1, ..., 1) = mat(1, dots, 0; dots.v, dots.down, dots.v; 0, dots, 1) = (delta_(i j))_(i,j = 1,...,n)$)
+#align(center, [where $delta_(i j) = cases(0 "if" i != j, 1 "if" i = j)$.])
+
+- There commutative property does not apply.
+- Not every matrix has an inverse with respect to the product.
+- Some non-null matrices yield null matrices when multiplied.
+
+These properties make $(RR^(n,n), dot)$ a *ring*, but *not a group*.
+
+- If a matrix $A$ has an inverse, it is indicated as $A^(-1)$ and called *invertible*, otherwise it is called *singular*.
+- The product of two invertible matrices is an invertible matrix.
+
+=== The power matrix
+Given an $A in RR^(n,n)$ we can define a *power matrix* $A^k in RR^(n,n)$ for every value of $k >= 2$ as the product of $k$ consecutive factors equal to $A$.
+#align(center, $A^k = A A ... A space (k "times")$)
+Similarly to numerical powers, $A^0 = I$ and $A^1 = A$.
 
 = Linear systems
 
