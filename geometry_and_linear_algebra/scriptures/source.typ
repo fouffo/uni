@@ -387,7 +387,6 @@ Linear systems allow the following solutions:
 - infinite solutions (indetermined system);
 - one solution (determined system);
 - no solutions (impossible system).
-== Solving linear systems
 Generally, a linear system comprised of $m$ equations and $n$ unknown variables is indicated as follows:
 #align(center, $
   cases(
@@ -396,6 +395,31 @@ Generally, a linear system comprised of $m$ equations and $n$ unknown variables 
     a_(m 1) x_1 &+ ... &+ &a_(m n) x_n &= &b_m
   )
 $)
+Where $x_1, ..., x_n$ are the unknown variables, the $a_(i j)$ are their coefficients and $b_1, ..., b_m$ are the known values. \
+
+== Solving linear systems through Gaussian Elimination
+=== Linear systems as matrix multiplication
+Every linear system can be described with a matrix multiplication. The one that we just went over would be the following:
+#align(center, $A dot X = B$)
+#align(center, $"where"$)
+#align(center, $
+  A =
+  mat(
+    a_(1 1), dots, a_(1 n);
+    dots.v, dots.down, dots.v;
+    a_(m 1), dots, a_(m n)
+  )
+  , space
+  X = mat(x_1; dots.v; x_n) , space
+  B = mat(b_1; dots.v; b_m)
+$)
+We can join $A$ and $B$ into what is called an *augmented matrix* $A | B$ to easily perform operations on it.
+=== Gaussian Elimination
+When dealing with linear systems, there are two operations we can rely on:
+- swapping rows (equations);
+- replacing rows with their difference between itself and another row multiplied by any scalar.
+Neither of these operations changes the meaning of the system, therefore the result remains the same, but they can bring the system to a state where it's much easier to interpret, to make it trivial for us to extract the solution (if it exists, that is). \
+
 
 = Linear applications
 
