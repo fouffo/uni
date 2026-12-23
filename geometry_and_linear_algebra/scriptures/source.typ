@@ -420,8 +420,84 @@ When dealing with linear systems, there are two operations we can rely on:
 - replacing rows with their difference between itself and another row multiplied by any scalar.
 Neither of these operations changes the meaning of the system, therefore the result remains the same, but they can bring the system to a state where it's much easier to interpret, to make it trivial for us to extract the solution (if it exists, that is). \
 
+== Rank
+Count the number of elements in the matrix that only have zeroes to their left, they're called *pivots*, and their count is called *rank*. \
+The rank of a matrix $A$ is indicated as $r = r(A)$. \
+Since we are treating it as a matrix, the rank is also equal to the number of linearly independent rows or columns, therefore
+#align(center, $"dim" R(A) = "dim" C(A) = r(A)$)
+Sweet! Now what do we do with this information?
+
+=== Rouché-Capelli's theorem 
+A linear system $A dot X = B$ has solutions if and only if $r(A) = r(A | B)$. \
+If the rank is equal to the number of rows of the matrix, then the solution is unique.
+
+== Homogenous systems
+Given $A in RR^(m, n), B in RR^(m, 1), X in RR^(n, 1)$, a linear system $A dot X = B$ is said to be *homogenous* if $B = O$. (a null matrix) \
+
+The solutions of a homogenous linear system are a vector subspace of $RR^n$ and it's dimension is equal to the number of free variables in the system (which is $n - r(A)$).
 
 = Linear applications
+A function $f$ between two vector spaces $V, W$ is called a *linear application* if "the operations are conserved". This means that sum and product should have the same effect if applied before and after the function. Formally:
+#align(center, $"let" V, W "be vector spaces and" f : V arrow W "be a function"$)
+#align(center, $f "is said to be a linear application if and only if"$)
+#align(center, [$forall v, w in V, f(v + w) = f(v) + f(w)$])
+#align(center, [$forall v in V, forall lambda in RR, f(lambda v) = lambda f(v)$])
+A linear application that goes from a vector space to that same space is called an *endomorphism*. \
+Linear applications can be represented with matrices, which multiplied by the variables from the initial vector space yield the results in the result vector space.
+
+== Kernel, image, injectivity and surjectivity
+Given a linear application $f : V arrow W$, the following two sets are special: \
+#[
+- The *image* of $f$: $"Im" f = {w in W bar.v exists v in V bar.v f(v) = w}$;
+- The *kernel* of $f$: $"ker" f = {v in V bar.v f(v) = 0_W}$.
+]
+To put it simply, the image is made up of all vectors in $W$ that can be obtained by applying the linear application to vectors of $V$, while the kernel is the set of all vectors in $V$ that end up as a zero vector after the application. Both are subspaces of $W$ and $V$ respectively. \
+Applying the linear application to the vectors that make up a basis of $V$ yields a system of generators for the image.
+
+=== What do we do with image and kernel?
+Given a linear application $f : V arrow W$:
+- f is *surjective* $arrow.l.r.double "Im" f = W$;
+- f is *injective* $arrow.l.r.double "ker" f = {0_V}$.
+- $"dim"("Im" f) + "dim"("ker" f) = dim V$
+- $"dim" V = "dim" W arrow.r.double "Im" f = W arrow.l.r.double "ker" = {0_V}$
+  - $"dim" V < "dim" W arrow.r.double "ker" f != {0_V}$
+  - $"dim" V > "dim" W arrow.r.double "Im" f != W$
+
+== Isomorphisms 
+A function $f : V arrow W$ is said to be an *isomorphism* if it's bijective. $V, W$ are then called isomorphs and indicated as $V tilde.equiv W$. \
+The inverse of that isomorphism, $f^(-1) : W arrow V$, is also bijective, and therefore an isomorphism.  
+
+== Linear applications as matrices
+Every linear transformation can be expressed with a matrix, but how? \
+Let $V, W$ be vector spaces of dimension $n,m$ respectively, and $f : V arrow W$. Let $B = {v_1, ..., v_n}$ and $B' = {w_1, ..., w_m}$ be bases of $V$ and $W$ respectively. \
+Consider the vectors $f(v_1), ..., f(v_n) in W$ and express them as linear combinations of the $w_i$:
+#align(center, $f(v_1) = a_(1 1) w_1 + ... + a_(m 1) w_m;$)
+#align(center, $dots.v$)
+#align(center, $f(v_n) = a_(1 n) w_1 + ... + a_(m n) w_m;$)
+The matrix $A = (a_(i j))$ is exactly what we're after. \
+This matrix, however, depends on the choice of the bases. We indicate this in the following way: $A = M_(B B')(f)$, to say that A is the matrix that represents $f$ relative to the bases $B$ and $B'$.
+
+=== Properties of linear application matrices
+Let $f : V arrow W$ be a linear application:
+- $"dim"("Im" f) = R(M_(B B' (f)))$;
+- $"dim"("ker" f) = "dim" V - r(M_(B B')(f))$.
+
+Let $V, W, U$ be vector spaces, $B, C, D$ be their bases and $f: V arrow W, g: W arrow U$ be linear applications.
+$
+  &V ->^f &W ->^g &U \
+  &B &C space space space space space &D // idiotic way to do this but it wouldn't work otherwise
+$
+then
+$
+  M_(B D) (g compose f) = M_(C D) (g) dot M_(B C) (f).
+$
+
+// highkey did not understand 5.4.3 from the original book, human made contributions are appreciated <3 
+
+== Base changes
+Given a vector space $V$ and two of it's bases, $B, B'$, we call $M_(B B')(id_V)$ the base change matrix (from $B$ to $B'$) \
+Let $A in RR^(n,n)$, then $A$ is invertible $arrow.l.r.double r(A) = n$. \
+Two matrices, $A, B in RR^(n,n)$, are called *similar* if there is an invertible matrix $P in RR^(n,n) bar.v B = P A P^-1$, which means that they express the same endomorphism through different bases.
 
 = The determinant
 
