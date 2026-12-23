@@ -11,7 +11,6 @@
   weight: "bold",
   "Linear Algebra\nfor dummies"
 ) \ \ \ \ \
-A condensed collection of information that would be useful in a Linear Algebra exam. \ \
 No clanker got to touch this at any point in the process. \ \ \ \ \
 by Fede Toluzzo
 
@@ -382,6 +381,21 @@ Given an $A in RR^(n,n)$ we can define a *power matrix* $A^k in RR^(n,n)$ for ev
 Similarly to numerical powers, $A^0 = I$ and $A^1 = A$.
 
 = Linear systems
+A linear system of equations is a system where every equation is a first degree polynomial. \
+A solution to a linear system is a n-uple of numbers that, if placed instead of the unknown variables, make every condition true. \
+Linear systems allow the following solutions:
+- infinite solutions (indetermined system);
+- one solution (determined system);
+- no solutions (impossible system).
+== Solving linear systems
+Generally, a linear system comprised of $m$ equations and $n$ unknown variables is indicated as follows:
+#align(center, $
+  cases(
+    a_(1 1) x_1 &+ ... &+ &a_(1 n) x_n &= &b_1,
+    space space space dots.v & & &space space space dots.v & &space dots.v,
+    a_(m 1) x_1 &+ ... &+ &a_(m n) x_n &= &b_m
+  )
+$)
 
 = Linear applications
 
@@ -390,4 +404,6 @@ Similarly to numerical powers, $A^0 = I$ and $A^1 = A$.
 = Eigenvectors and eigenvalues 
 
 = Euclidean vector spaces
+
+= Singular value decomposition
 
