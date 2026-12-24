@@ -20,11 +20,13 @@ fn modify(mut mat: Vec<Vec<f32>>, r1: usize, r2: usize, level: usize) -> Vec<Vec
     mat
 }
 
-fn gauss(mut mat: Vec<Vec<f32>>) -> Vec<Vec<f32>>{
+fn gauss(mut mat: Vec<Vec<f32>>) -> (Vec<Vec<f32>>, f32){
+    let mut det = 1.0;
     for row_idx in 0 .. mat.len() {
         for proper_row_finder_idx in row_idx .. mat.len() {
             if mat[proper_row_finder_idx][row_idx] != 0.0 {
                 swap(&mut mat, row_idx, proper_row_finder_idx);
+                det *= -1.0;
                 break;
             } 
         }
@@ -33,7 +35,17 @@ fn gauss(mut mat: Vec<Vec<f32>>) -> Vec<Vec<f32>>{
             mat = modify(mat, row_idx, row_to_modify, row_idx);
         }
     }
-    mat
+    let mut level = 0;
+    for row_idx in 0 .. mat.len() {
+        for col_idx in level .. mat[row_idx].len() {
+            if mat[row_idx][col_idx] != 0.0 {
+                level = col_idx;
+                break;
+            }
+        }
+        det *= mat[row_idx][level];
+    }
+    (mat, det)
 }
 
 fn to_typst_mat(mat: &Vec<Vec<f32>>) -> String {
@@ -76,14 +88,15 @@ fn gen_mat(w: usize, h: usize) -> Vec<Vec<f32>> {
 }
 
 fn main() {
-    // let mat: Vec<Vec<f32>> = gen_mat(10, 10);
-    let mat: Vec<Vec<f32>> = Vec::from([
-        Vec::from([1.0, 2.0, 3.0, 6.0]),
-        Vec::from([4.0, 5.0, 6.0, 15.]),
-        Vec::from([5.0, 7.0, 9.0, 21.0])
-    ]);
+     let mat: Vec<Vec<f32>> = gen_mat(6, 6);
+//     let mat: Vec<Vec<f32>> = Vec::from([
+//        Vec::from([1.0, 2.0, 3.0, 6.0]),
+//        Vec::from([4.0, 5.0, 6.0, 15.]),
+//        Vec::from([5.0, 7.0, 9.0, 21.0])
+//    ]);
 
     let res = gauss(mat.clone());
 
-    render(&mat, &res);
+    render(&mat, &res.0);
+    println!("Determinant: {}", res.1)
 }
