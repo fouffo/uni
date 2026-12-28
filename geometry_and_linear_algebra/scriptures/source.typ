@@ -662,16 +662,76 @@ $
 // At this point the original book has dot product but it's barely explained so I'll skip it
 
 = Eigenvectors and eigenvalues 
-Let's make an example: let $f: cs(V)_O^2 ->cs(V)_O^2$ be a linear application, are there any vectors $accent(v, ->) in cs(V)_O^2, accent(v, ->) != 0$ such that $f$ doesn't change their direction? Formally we can write it as follows:
+Let's make an example: let $f: cs(V)_O^2 ->cs(V)_O^2$ be an endomorphism, are there any vectors $accent(v, ->) in cs(V)_O^2, accent(v, ->) != 0$ such that $f$ doesn't change their direction? Formally we can write it as follows:
 $
   f(accent(v, ->)) = lambda accent(v, ->)
 $
 Naturally we don't care about zero vectors because it's obvious that they become a multiple of themselves. \
 We call the vectors that satisfy this property *eigenvectors*, and the value $lambda$ that they get scaled by *eigenvalues*.
 
+If a vector $v$ is an eigenvector, then every multiple of that vector (except the zero vector) is also an eigenvector.
 
+== Eigenspaces 
+Let $lambda in RR$ be an eigenvalue for an endomorphism $f: V -> V$; then the set $V_lambda = {v in V bar.v f(v) = lambda v} subset V$ is said to be the eigenspace relative to $lambda$, and it's made up of all eigenvectors relative to $lambda$ along with the zero vector.
 
-= Euclidean vector spaces``
+Eigenspaces are subspaces of the vector spaces they exist within.
+
+An endomorphism $f$ has $0$ as an eigenvalue if and only if it's not an isomorphism. (duh, stuff that was not zero is becoming zero)
+
+== Relation to square matrices 
+We also use the term eigenvalue with square matrices. We say that $lambda in RR$ is an eigenvalue for $A in RR^(n, n)$ when:
+$
+  exists X in RR^(n, 1) bar.v X != 0 and A dot X = lambda X
+$
+Let $lambda$ be an eigenvalue for the matrix $A in RR^(n, n)$:
+- $lambda = 0$ is an eigenvalue for $A <=> r(a) < n$;
+- $forall k in NN bar.v k >= 2$, $lambda^k$ is an eigenvalue for $A^k$;
+- if $A$ is invertible, $lambda^(-1)$ is an eigenvalue for $A^(-1)$.
+
+== Finding eigenvalues
+Let $f: V -> V$ with $"dim" V = n$, let $cs(B)$ be a base of $V$ and let $A = M_(cs(B), cs(B)) (f)$. Then $lambda in RR$ will be an eigenvalue for $f$ if and only if:
+$
+  "det" (A - lambda I) = 0.
+$
+Therefore, given a matrix $A in RR^(n, n)$, it's eigenvalues are the solutions of the equation
+$
+  p_A(t) = "det"(A - t I) = 0
+$
+where $p_A (t) = "det"(A- t I )$ is called characteristic polynomial of $A$, and it's roots are the eigenvalues of $A$.
+
+If $A in RR^(n, n)$, since $p_A (t)$ is of degree $n$, the maximum number of eigenvalues is $n$, and if $n$ is odd, then the minimum is $1$.
+
+Generally, the characteristic polynomial can be decomposed as follows:
+$
+  p_A (t) = (t - lambda_1)^(n_1) ... (t - lambda_s)^(n_s) q(t)
+$
+// Gosh I didn't really understand jack about that, ugh...
+// This should probably have a way better explanation, it's definition 7.3.2 on the original book.
+
+== Simple endomorphisms and diagonalization
+Given a linear application $f: V -> V$, it's useful to find a basis $cs(B)$ made out of eigenvectors, as that allows us to make a matrix $A = M_(cs(B), cs(B))$ that is a diagonal matrix which has the eigenvalues as the elements in the diagonal.
+
+An endomorphism $f: V -> V$ is called *simple* if $V$ has a basis made out of eigenvectors.
+// More in depth in definition 7.4.1 
+
+Let $f: V -> V$ with $"dim" V = n$: $f$ is simple if and only if for each base $cs(B)$ of $f$, the matrix $M_(cs(B), cs(B))(f)$ is diagonalizable.
+
+// Skipping definition 7.4.2 because it's a bit too obvious
+
+Let $f: V -> V$, $"dim" V = n$ and let $lambda_1, ..., lambda_s$ the unique eigenvalues of $f$. Then the dimension of the sum space of the eigenspaces will be equal to the sum of the dimensions of the individual eigenspaces:
+$
+  "dim"(V_(lambda_1) + ... + V_(lambda_s)) = "dim" V_(lambda_1) + ... + V_(lambda_s)
+$
+
+// What the hell even is Proposition 7.4.3 
+
+If $f: V-> V, "dim" V = n$ has $n$ unique eigenvalues $lambda_1, ..., lambda_n$, then $f$ is simple, but this is not a necessary condition! 
+
+= Euclidean vector spaces
 
 = Singular value decomposition
 
+= Uncovered topics:
+The following is a list of points from the original book that I did not cover here, be it because I didn't understand them or for whatever other reasons. Either way you can look them up and see for yourself.
+- 7.4.2
+- 7.4.3
