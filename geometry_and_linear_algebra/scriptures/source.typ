@@ -1,17 +1,20 @@
-#set page(paper: "a5" /* not rich enough to use full pages for ts*/, margin: (outside: 1cm, inside: 2cm, y: 1.5cm))
+#set page(paper: "a5" /* not rich enough to use full pages for ts*/, margin: (outside: 1.5cm, inside: 1.5cm, y: 1.5cm)) // set outside and inside to the same value for a digital release
+
 #set text(font: "New Computer Modern") // LaTeX looking font
 #set par(
   justify: true,
   leading: 0.5em
 )
+#let cs(it) = math.class("normal", box({ // function for cursive letters in math blocks
+  show math.equation: set text(stylistic-set: 2)
+  $cal(it)$
+}))
 
 #set align(center + horizon)
-#text(
-  size: 3em,
-  weight: "bold",
-  "Linear Algebra\nfor dummies"
+#title(
+  "Linëar Algëbra"
 ) \ \ \ \ \
-No clanker got to touch this at any point in the process. \ \ \ \ \
+// No clanker got to touch this at any point in the process. \ \ \ \ \
 by Fede Toluzzo
 
 #pagebreak() // This straight up skips to the next page
@@ -500,10 +503,175 @@ Let $A in RR^(n,n)$, then $A$ is invertible $arrow.l.r.double r(A) = n$. \
 Two matrices, $A, B in RR^(n,n)$, are called *similar* if there is an invertible matrix $P in RR^(n,n) bar.v B = P A P^-1$, which means that they express the same endomorphism through different bases.
 
 = The determinant
+The determinant is a linear application $"det" : RR^(n,n) -> RR$ which yields zero only if it's applied to a matrix of which the rank is not maximum. (which means that it has linearly dependent or null rows) \
+$
+  forall a in RR^(n,n): "det" A = 0 arrow.l.r.double r(A) != n.
+$
+The following are the fundamental properties of the determinant function:
++ If $A$ has two equal or null rows then $"det" A = 0$.
++ The determinant is linear with respect to the sum of rows, which means that for a matrix like the following 
+  $
+    A = mat(
+      a_(1 1), dots, a_(1 n); 
+      dots.v, space, dots.v; 
+      b_(i 1) + c_(i 1), dots, b_(i n) + c_(i n); 
+      dots.v, space, dots.v; 
+      a_(n 1), dots, a_(n n)
+    ) => "det" A = "det" A_1 + "det" A_2 "where"
+  $
+  $
+    A_1 = mat(
+      a_(1 1), dots, a_(1 n); 
+      dots.v, space, dots.v; 
+      b_(i 1), dots, b_(i n); 
+      dots.v, space, dots.v; 
+      a_(n 1), dots, a_(n n)
+    )
+    A_2 = mat(
+      a_(1 1), dots, a_(1 n); 
+      dots.v, space, dots.v; 
+      c_(i 1), dots, c_(i n); 
+      dots.v, space, dots.v; 
+      a_(n 1), dots, a_(n n)
+    )
+  $
+
++ The determinant is linear with respect to the product between a row and a scalar. 
+  $
+    "det" mat(
+      a_(1 1), dots, a_(1 n);
+      dots.v, space, dots.v;
+      lambda a_(i 1), dots, lambda a_(i n);
+      dots.v, space, dots.v;
+      a_(n 1), dots, a_(n n)
+    )
+    =
+    lambda "det" mat(
+      a_(1 1), dots, a_(1 n);
+      dots.v, space, dots.v;
+      a_(i 1), dots, a_(i n);
+      dots.v, space, dots.v;
+      a_(n 1), dots, a_(n n)
+    )
+  $
++ The determinant of a matrix created by swapping two rows of a matrix has a determinant equal in module and opposite in sign.
++ The determinant of an upper triangular matrix is equal to the product of the elements on the diagonal. This makes the determinant of every identity matrix 1.
++ The determinant of a matrix is equal to the determinant of it's transpose, which means that every property we went through is valid for the columns just as much as it is for rows.
++ The determinant of the product of two matrices is the product of the determinants of each matrix. This is called *Binet's theorem*.
+
+== Computing the determinant of small matrices
+When $n = 1$, the determinant of the matrix IS the only value in the matrix. It satisfies all the properties, so we don't even have to do any math. \
+When $n = 2$, the determinant is equal to the difference between the product of the elements in the diagonal and the antidiagonal.
+$
+  "det" mat(a, b; c, d) = a d - b c;
+$
+=== Rule of Sarrus
+When and only when $n = 3$, we can use the Rule of Sarrus, which tells us to multiply the elements as per @sarrus, sum the ones with the red arrows and detract those with the blue arrows.
+#figure(
+  image("assets/sarrus.png", width: 50%),
+  caption: [ Rule of Sarrus ],
+) <sarrus>
+Formally:
+$
+  "det" mat(a_(1 1), a_(1 2), a_(1 3); a_(2 1), a_(2 2), a_(2 3); a_(3 1), a_(3 2), a_(3 3)) = 
+$
+$
+  &a_(1 1) a_(2 2) a_(3 3) + a_(1 2) a_(2 3) a_(3 1) + a_(1 3) a_(2 1) a_(3 2) \ 
+  - &a_(3 1) a_(2 2) a_(1 3) - a_(3 2) a_(2 3) a_(1 1) - a_(3 3) a_(2 1) a_(1 2)
+$
+
+== Generic algorithms to compute the determinant
+=== Laplace expansion 
+Given a square matrix $A in RR^(n,n)$, we call $A_(i j)$ the matrix obtained by removing row $i$ and column $j$ from $A$.
+Example:
+$
+  A = mat(a, b, c; d, e, f; g, h, i) => A_(1 1) = mat(e, f; h, i)
+$
+We call $cs(A)_(i j)$ the *algebraic complement* of $a_(i j)$ of $A$ the number defined as follows:
+$
+  cs(A)_(i j) = (-1)^(i + j) "det" (A_(i j))
+$
+Given any square matrix of size $n >= 2$, it's determinant can then be computed as the sum of the products between the element in a spot and it's algebraic component, along any given column or row. For example, say $i$ is any column of $A$ and $j$ is any row:
+$
+  "det" A = a_(i 1) cs(A)_(i 1) + ... + a_(i n) cs(A)_(i n) = a_(1 j) cs(A)_(1 j) + ... + a_(n j) cs(A)_(n j)
+$
+Usually though, by convention, we go through the top row:
+$
+  "det" A = a_(1 1) cs(A)_(1 1) + ... + a_(1 n) cs(A)_(1 n)
+$
+=== Following Gaussian Elimination
+Let $A in RR^(n,n)$ be a square matrix, let ${p_1, ..., p_m}$ be the pivots found after Gaussian Elimination and $s$ the number of row swaps performed:
+$
+  "det" A = (-1)^s dot product_(k=1)^m p_k
+$
+To put it simply, the determinant can be computed as the product of the pivots of a matrix following GE, with it's sign flipped if there was an odd number of row swaps. \
+This is generally how computers do it.
+
+== The determinant and permutations 
+The following is a different way to define the determinant which is based on permutations. A permutation is any bijective function (that operates on $n$ objects) that brings elements from a set ${1, ..., n}$ into itself. \
+Think of a permutation $sigma : {1, ..., n} -> {1, ..., n}$ as a reordering of the ordered n-uple $(1, ..., n)$, written as $(sigma (1), ..., sigma (n))$, with $sigma (i)$ meaning the element at index $i$ in the tuple after the permutation. \
+Generally the set $S_n$ of possible permutations on a set ${1, ..., n}$ has $n!$ elements, because there's $n$ choices for the first elements, $n - 1$ for the second and so on so forth. \
+A permutation that only changes the position of two elements is called a *swap*, and with every permutation being obtainable with a certain number of swaps, we can say that makes the permutation *even* if the number of swaps needed is even, and *odd* otherwise. Then:
+$
+  (-1)^sigma = 
+  cases(
+    &1 "if" sigma "is even",
+    -&1 "if" sigma "is odd"
+  )
+$
+You may be wondering: how do we take into account the infinite ways that a permutation can be created through swaps? The fact of the matter is that each one of those ways still has the same parity, which is the only thing that matters to us. Proving this right now is not a priority, let's just take it as a fact. \
+
+Let $A = (a_(i j)) in RR^(n, n)$, then:
+$
+  "det" A = sum_(sigma in S_n) (-1)^sigma a_(1 sigma (1)) a_(2 sigma (2)) ... a_(n sigma (n))
+$
+
+== Uses for the determinant
+Sweet! We've deeply covered what the determinant is and how to compute it, but what do we do with it?
+
+=== Parameter dependent matrices
+Sometimes, for example in certain situations when we want to apply Rouché-Capelli's theorem, Gaussian Elimination may not be convenient. The determinant gives us an alternative that gives a hint on the rank of the matrix.
+
+=== Non-square matrices
+Despite the determinant being defined only for square matrices, we can use it to compute the rank of a non-square matrix by applying it to a minor of that matrix. \
+Let $A in RR^(m, n), A != 0$, then $r(A) = r <=> r$ is the rank of the largest minor in $A$ with a non-null rank.
+
+
+// I should explain this better probably because I don't understand it fully either
+
+=== Computing the inverse
+As we've seen, square matrices may have an inverse, such that multiplied by the original matrix they yield an identity matrix. This is only if the matrix is full rank, which means that it's determinant is different from zero.
+
+Given a matrix $A in RR^(n,n)$ with $n >= 2$ such that $"det" A != 0$, it's inverse will be the matrix $B = (b_(i j)) in RR^(n,n)$, where $forall i, j in {1, ..., n}, b_(i j) = (cs(A)_(j i)) / (det A)$
+
+=== Cramer's rule
+Consider linear systems of type $A dot X = B$ where $A in RR^(n, n)$, which means that there's $n$ equations and $n$ unknowns. As per Rouché-Capelli's theorem we know that it has a solution $<=> r(A) = r(A | B) = n$, which implies that $"det" A != 0$. \
+In this case there exists an inverse matrix to $A$, $A^(-1)$, therefore:
+$
+  A^(-1) dot A dot X = A^(-1) dot B => I dot X = A^(-1) dot B => X = A^(-1) dot B.
+$
+Therefore the solution $X$ can be obtained by multiplying $A^(-1)$ and $B$, which gives us a formula that allows us to directly write the solution to the system: The values of the unknowns $x_j (j = 1, ..., n)$ are $x_j = ("det" B_j) / ("det" A)$, where the matrix $B_j$ is obtained by replacing column $j$ of $A$ with the known values.
+$
+  B_j = mat(
+    a_(1 1), dots, b_1, dots, a_(1 n);
+    dots.v, space, dots.v, space, dots.v;
+    a_(n 1), dots, b_n, dots, a_(n n)
+  )
+$
+
+// At this point the original book has dot product but it's barely explained so I'll skip it
 
 = Eigenvectors and eigenvalues 
+Let's make an example: let $f: cs(V)_O^2 ->cs(V)_O^2$ be a linear application, are there any vectors $accent(v, ->) in cs(V)_O^2, accent(v, ->) != 0$ such that $f$ doesn't change their direction? Formally we can write it as follows:
+$
+  f(accent(v, ->)) = lambda accent(v, ->)
+$
+Naturally we don't care about zero vectors because it's obvious that they become a multiple of themselves. \
+We call the vectors that satisfy this property *eigenvectors*, and the value $lambda$ that they get scaled by *eigenvalues*.
 
-= Euclidean vector spaces
+
+
+= Euclidean vector spaces``
 
 = Singular value decomposition
 
