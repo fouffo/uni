@@ -1,3 +1,5 @@
+#import "@preview/cetz:0.5.3" // graphing library
+
 #set page(paper: "a5" /* not rich enough to use full pages for ts*/, margin: (outside: 1.5cm, inside: 1.5cm, y: 1.5cm)) // set outside and inside to the same value for a digital release
 
 #set text(font: "New Computer Modern") // LaTeX looking font
@@ -728,10 +730,167 @@ $
 If $f: V-> V, "dim" V = n$ has $n$ unique eigenvalues $lambda_1, ..., lambda_n$, then $f$ is simple, but this is not a necessary condition! 
 
 = Euclidean vector spaces
+=== What is dot product 
+Given two vectors $accent(v, ->), accent(w, ->) in cs(V)^2_O$, let $theta$ be the convex angle between them. We call *dot product* the following number:
+$
+  accent(v, ->) dot accent(w, ->) = |accent(v, ->)||accent(w, ->)|cos theta
+$
+Since it yields a scalar value, it's also often called *scalar product*, and as a matter of fact that's the name that the original book uses. I prefer dot product because it makes it easier to distinguish from multiplication by scalar.
+
+== Definition of dot product
+Let $V$ be a vector space in $RR$. A function "$dot$" $: V times V -> RR$ is said to be dot product if it satisfies the following properties:
+// TODO: write the properties that must be satisfied.
+
+Given two vectors $accent(z, ->), accent(u, ->) in cs(V)^2_O$, $accent(z, ->)_accent(u, ->)$ will be the vector obtained by projecting $accent(z, ->)$ in the direction of $accent(u, ->)$. \
+Which means that:
+$
+  |accent(v, ->) dot accent(w, ->)| = |accent(v, ->)||accent(w, ->)_accent(v, ->)| = |accent(v, ->)_accent(w, ->)||accent(w, ->)|.
+$
+
+#figure(
+  // The names in here are messed up so if you try to edit them and find out they don't make sense then don't worry, you're probably right.
+  // The image looks as it should though and that's where I stopped caring
+  // TODO: add perpendicularity signs to make it more understandable
+  cetz.canvas({
+    import cetz.draw: *
+
+    set-style(mark: (end: ">"))
+
+    line((0, 0), (angle: 0deg, radius: 6), name: "w")
+    line((0, 0), (angle: 0deg, radius: calc.cos(30 * 3.14 / 180) * 4), name: "w_proj")
+    line((rel: (0, 0)), (rel: (angle: 90deg, radius: 2)), name: "w_conn", mark: (end: none), stroke: (dash: "dashed"))
+
+    line((0, 0), (angle: 30deg, radius: 4), name: "v")
+    line((0, 0), (angle: 30deg, radius: calc.cos(30 * 3.14 / 180) * 6), name: "v_proj")
+    line((rel: (0, 0)), (rel: (angle: -60deg, radius: 3)), name: "v_conn", mark: (end: none), stroke: (dash: "dashed"))
+
+    content((name: "v",  anchor: 80%), box(fill:white, $accent(v, ->)$))
+    content((name: "w", anchor: 90%), box(fill:white, $accent(w, ->)$))
+    content((name: "v_proj", anchor: 90%), box(fill:white, $accent(w, ->)_accent(v, ->)$))
+    content((name: "w_proj", anchor: 80%), box(fill:white, $accent(v, ->)_accent(w, ->)$))
+  }),
+  caption: "Examples of projection"
+) <projection>
+
+The dot product between two vectors is zero if and only if they are perpendicular:
+$
+  accent(v, ->) dot accent(w, ->) = 0 <=> accent(v, ->) perp accent(w, ->),
+$
+this makes the zero vector perpendicular to every other vector.
+
+=== Properties of dot product
+- $forall accent(v, ->), accent(w, ->) in cs(V)^2_O, accent(v, ->) dot accent(w, ->) = accent(w, ->) dot accent(v, ->)$;
+- $forall accent(v, ->) in cs(V)^2_O, sqrt(accent(v, ->) dot accent(v, ->)) = |accent(v, ->)| >= 0 => accent(v, ->) dot accent(v, ->) = 0 <=> accent(v, ->) = 0$;
+- Associativity // TODO: add the actual math formula
+- $forall accent(v, ->), accent(w, ->) in cs(V)^2_O, alpha in RR, (alpha accent(v, ->)) dot accent(w, ->) = accent(v, ->) dot (alpha accent(w, ->)) = alpha (accent(v, ->) dot accent(w, ->))$.
+
+If a vector space $V$ has an operation of dot product, $(V, dot)$ is called an Euclidean vector space.
+
+=== Standard dot product
+Let $v, w in RR^n$, with $v = (a_1, ..., a_n)$ and $w = (b_1, ..., b_n)$, let
+$
+  v dot w = a_1 b_1 + ... + a_n b_n = mat(a_1, dots, a_n) dot mat(b_1; dots.v; b_n).
+$
+We call this operation standard scalar product in $RR^n$.
+
+The euclidean vector space $(RR^n, dot)$, with "$dot$" being the standard dot product, is called standard euclidean space ande indicated with $EE^n$.
+
+== Norm, ortogonality
+In a euclidean vector space $(V, dot)$, the *norm* of a vector is defined as follows:
+$
+  ||v|| = sqrt(v dot v)
+$
+// TODO: Consider adding the math version to what is below this
+It's analogous to the definition of module that we have in $cs(V)^2_O$ and $cs(V)^3_O$ and it satisfies the following properties $forall v, w in V$:
+- it's zero only for the zero vector and otherwise always positive;
+- $forall alpha in RR, ||alpha v|| = |alpha|||v||$;
+- $||v + w||^2 = ||v||^2 + 2 v dot w + ||w||^2$;
+- $||v|| ||w|| >= |v dot w|$ (Cauchy-Schwartz inequality); // TODO: understand this :sob:
+- $|(||v|| - ||w||)| <= || v + w || <= ||v|| + ||w||$
+
+The distance $d(v, w)$ and angle $theta$ between any two vectors $v, w in V$ such that $(V, dot)$ is an euclidean vector space are computed as follows:
+$
+  d(v, w) = ||v - w||;
+$
+$
+  theta = arccos (v dot w) / (||v|| ||w||).
+$
+
+Those two vectors are said to be *orthonormal* or *perpendicular* if and only if their dot product is zero, and we indicate that with $v perp w$. Orthonormal non-null vectors are always *linearly independent*.
+
+== Orthogonal spaces
+Bear with me for this one because it's not explained in the best way in the original book.
+
+Given an euclidean vector space $(V, dot)$ and a vector $v in V$, we define it's orthogonal as follows:
+$
+  v^perp = {w in V bar.v v dot w = 0}
+$
+Notice that this makes $v^perp$ a subset of $V$, and more precisely a subspace.
+Then, for $W subset V$, we can say that $v in V$ is orthogonal to $W$ if and only if the product between each of the vectors of $W$ and $v$ is zero. The orthogonal $W^perp$ of $W$ is then defined as the subspace of $V$ where every vector is orthogonal to $W$. Formally:
+$
+  v perp W <=> forall w in W, v dot w = 0,
+$
+$
+  W^perp = {v in V bar.v v perp W}.
+$
+
+Let $(V, dot)$ be an Euclidean vector space of finite size $"dim" V = n$ and let $W$ be it's subspace. Then:
++ $"dim" W^perp = "dim" V - "dim" W$;
++ $(W^perp)^perp = W$. 
+
+== Orthonormal bases
+Given an Euclidean vector subspace $(V, dot)$, the vectors making up a subspace ${v_1, ..., v_n}$ are said to be orthonormal if each vector is orthogonal to every other vector and it's norm is one. Formally if:
+$
+  v_i dot v_j = cases(
+    1 "if" i = j,
+    0 "if" i != j
+  )
+$
+A basis $cs(B) = {v_1, ..., v_n}$ is then said to be an orthonormal basis if the vectors that it includes are orthonormal.
+
+Let $(V, dot)$ be an Euclidean vector subspace, consider one of it's orthonormal bases $cs(B) = {v_1, ..., v_n}$. Then if $forall v, w in V, v = a_1 v_1 + ... + a_n v_n, w = b_1 v_1 + ... + b_n v_n$:
+$
+  v dot w = a_1 b_1 + ... + a_n b_n
+$
+
+Let $(V, dot)$ be a non null Euclidean vector space, then:
+- $(V, dot)$ has an orthonormal basis;
+- every set of orthonormal vectors in $V$ can be completed to be an orthonormal basis of V.
+
+== Gram-Schmidt's orthogonalization 
+Let $(V, dot)$ be an Euclidean vector space. The existence of linearly independent vectors $v_1, ..., v_s in V$ implies the existence of other vectors $w_1, ..., w_s in V$ such that:
+- $w_1, ..., w_s$ are orthonormal,
+- $forall k = 1, ..., s, chevron.l v_1, ..., v_k chevron.r = chevron.l w_1, ..., w_k chevron.r$
+
+== Isometries 
+Generally linear applications between Euclidean vector spaces *DO NOT* conserve dot product. This means that after the transformation, distances usually change.
+
+Let $(V, dot)$ be an Euclidean vector space and $f: V -> V$ an endomorphism in $V$. We say that $f$ is an *isometry* if it conserves dot product. Formally:
+$
+  forall v, w in V, v dot w = f(v) dot f(w)
+$
+An endomorphism is an isometry if and only if it brings orthonormal bases into orthonormal bases.
+
+Matrices $A in RR^(n,n)$ that multiplied by their transpose yield an identity matrix $space^t A dot A = I$ are called *orthogonal matrices*.
+
+Given an endomorphism $f$ in an Euclidean vector space $V$ of $"dim" V = n$, the necessary and sufficient condition for $f$ to be an isometry is that for any orthonormal basis $cs(B)$ chosen, the matrix $A = M_(cs(B) cs(B)) (f)$ which represents $f$ with respect to $cs(B)$ should be orthogonal.
+
+== The spectral theorem
+In $EE^n$, /* estradiol enanthate mmmngh */ an interesting scenario is whether a matrix $A$ can be diagonalized with an orthonormal matrix $Q$ such that $A = Q dot A dot space^t Q$ (since$space^t Q = Q^(-1)$). In this case the change of basis defined by $Q$ will conserve dot product in $RR^n$ and with it the distances, angles and so on.
+
+Symmetric matrices in $RR^(n,n)$ only have real eigenvalues. // Yeah I'm not elaborating on this
+
+A matrix $A in RR^(n,n)$ is said to be orthogonally diagonalizable if there exist a diagonal matrix $D$ and an orthogonal matrix $Q$ in $RR^(n, n)$ such that $A = Q dot D dot space^t Q$
+
+In a symmetrical matrix in $RR^(n,n)$ eigenvectors with different eigenvalues are always orthogonal to eachother.
+
+A matrix is orthogonally diagonalizable if and only if it is symmetrical.
 
 = Singular value decomposition
 
 = Uncovered topics:
-The following is a list of points from the original book that I did not cover here, be it because I didn't understand them or for whatever other reasons. Either way you can look them up and see for yourself.
+The following is a list of points from the original book that I did not mention here, be it because I didn't understand them or for whatever other reason. Either way you can look them up and see for yourself.
+- 7.3.2
+- Part of 7.4.1
 - 7.4.2
 - 7.4.3
