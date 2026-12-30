@@ -472,26 +472,26 @@ Given $A in RR^(m, n), B in RR^(m, 1), X in RR^(n, 1)$, a linear system $A dot X
 
 The solutions of a homogenous linear system are a vector subspace of $RR^n$ and it's dimension is equal to the number of free variables in the system (which is $n - r(A)$).
 
-= Linear applications
-A function $f$ between two vector spaces $V, W$ is called a *linear application* if "the operations are conserved". This means that sum and product should have the same effect if applied before and after the function. Formally:
+= Linear maps
+A function $f$ between two vector spaces $V, W$ is called a *linear map* if "the operations are conserved". This means that sum and product should have the same effect if applied before and after the function. Formally:
 #align(center, $"let" V, W "be vector spaces and" f : V arrow W "be a function"$)
-#align(center, $f "is said to be a linear application if and only if"$)
+#align(center, $f "is said to be a linear map if and only if"$)
 #align(center, [$forall v, w in V, f(v + w) = f(v) + f(w)$])
 #align(center, [$forall v in V, forall lambda in RR, f(lambda v) = lambda f(v)$])
-A linear application that goes from a vector space to that same space is called an *endomorphism*. \
-Linear applications can be represented with matrices, which multiplied by the variables from the initial vector space yield the results in the result vector space.
+A linear map that goes from a vector space to that same space is called an *endomorphism*. \
+Linear maps can be represented with matrices, which multiplied by the variables from the initial vector space yield the results in the result vector space.
 
 == Kernel, image, injectivity and surjectivity
-Given a linear application $f : V arrow W$, the following two sets are special: \
+Given a linear map $f : V arrow W$, the following two sets are special: \
 #[
 - The *image* of $f$: $"Im" f = {w in W bar.v exists v in V bar.v f(v) = w}$;
 - The *kernel* of $f$: $"ker" f = {v in V bar.v f(v) = 0_W}$.
 ]
-To put it simply, the image is made up of all vectors in $W$ that can be obtained by applying the linear application to vectors of $V$, while the kernel is the set of all vectors in $V$ that end up as a zero vector after the application. Both are subspaces of $W$ and $V$ respectively. \
-Applying the linear application to the vectors that make up a basis of $V$ yields a system of generators for the image.
+To put it simply, the image is made up of all vectors in $W$ that can be obtained by applying the linear map to vectors of $V$, while the kernel is the set of all vectors in $V$ that end up as a zero vector after the map. Both are subspaces of $W$ and $V$ respectively. \
+Applying the linear map to the vectors that make up a basis of $V$ yields a system of generators for the image.
 
 === What do we do with image and kernel?
-Given a linear application $f : V arrow W$:
+Given a linear map $f : V arrow W$:
 - f is *surjective* $arrow.l.r.double "Im" f = W$;
 - f is *injective* $arrow.l.r.double "ker" f = {0_V}$.
 - $"dim"("Im" f) + "dim"("ker" f) = dim V$
@@ -503,7 +503,7 @@ Given a linear application $f : V arrow W$:
 A function $f : V arrow W$ is said to be an *isomorphism* if it's bijective. $V, W$ are then called isomorphs and indicated as $V tilde.equiv W$. \
 The inverse of that isomorphism, $f^(-1) : W arrow V$, is also bijective, and therefore an isomorphism.  
 
-== Linear applications as matrices
+== Linear maps as matrices
 Every linear transformation can be expressed with a matrix, but how? \
 Let $V, W$ be vector spaces of dimension $n,m$ respectively, and $f : V arrow W$. Let $B = {v_1, ..., v_n}$ and $B' = {w_1, ..., w_m}$ be bases of $V$ and $W$ respectively. \
 Consider the vectors $f(v_1), ..., f(v_n) in W$ and express them as linear combinations of the $w_i$:
@@ -513,12 +513,12 @@ Consider the vectors $f(v_1), ..., f(v_n) in W$ and express them as linear combi
 The matrix $A = (a_(i j))$ is exactly what we're after. \
 This matrix, however, depends on the choice of the bases. We indicate this in the following way: $A = M_(B B')(f)$, to say that A is the matrix that represents $f$ relative to the bases $B$ and $B'$.
 
-=== Properties of linear application matrices
-Let $f : V arrow W$ be a linear application:
+=== Properties of linear map matrices
+Let $f : V arrow W$ be a linear map:
 - $"dim"("Im" f) = R(M_(B B' (f)))$;
 - $"dim"("ker" f) = "dim" V - r(M_(B B')(f))$.
 
-Let $V, W, U$ be vector spaces, $B, C, D$ be their bases and $f: V arrow W, g: W arrow U$ be linear applications.
+Let $V, W, U$ be vector spaces, $B, C, D$ be their bases and $f: V arrow W, g: W arrow U$ be linear maps.
 $
   &V ->^f &W ->^g &U \
   &B &C space space space space space &D // idiotic way to do this but it wouldn't work otherwise
@@ -536,7 +536,7 @@ Let $A in RR^(n,n)$, then $A$ is invertible $arrow.l.r.double r(A) = n$. \
 Two matrices, $A, B in RR^(n,n)$, are called *similar* if there is an invertible matrix $P in RR^(n,n) bar.v B = P A P^-1$, which means that they express the same endomorphism through different bases.
 
 = The determinant
-The determinant is a linear application $"det" : RR^(n,n) -> RR$ which yields zero only if it's applied to a matrix of which the rank is not maximum. (which means that it has linearly dependent or null rows) \
+The determinant is a linear map $"det" : RR^(n,n) -> RR$ which yields zero only if it's applied to a matrix of which the rank is not maximum. (which means that it has linearly dependent or null rows) \
 $
   forall a in RR^(n,n): "det" A = 0 arrow.l.r.double r(A) != n.
 $
@@ -742,7 +742,7 @@ $
 // This should probably have a way better explanation, it's definition 7.3.2 on the original book.
 
 == Simple endomorphisms and diagonalization
-Given a linear application $f: V -> V$, it's useful to find a basis $cs(B)$ made out of eigenvectors, as that allows us to make a matrix $A = M_(cs(B), cs(B))$ that is a diagonal matrix which has the eigenvalues as the elements in the diagonal.
+Given a linear map $f: V -> V$, it's useful to find a basis $cs(B)$ made out of eigenvectors, as that allows us to make a matrix $A = M_(cs(B), cs(B))$ that is a diagonal matrix which has the eigenvalues as the elements in the diagonal.
 
 An endomorphism $f: V -> V$ is called *simple* if $V$ has a basis made out of eigenvectors.
 // More in depth in definition 7.4.1 
@@ -894,7 +894,7 @@ Let $(V, dot)$ be an Euclidean vector space. The existence of linearly independe
 - $forall k = 1, ..., s, chevron.l v_1, ..., v_k chevron.r = chevron.l w_1, ..., w_k chevron.r$
 
 == Isometries 
-Generally linear applications between Euclidean vector spaces *DO NOT* conserve dot product. This means that after the transformation, distances usually change.
+Generally linear maps between Euclidean vector spaces *DO NOT* conserve dot product. This means that after the transformation, distances usually change.
 
 Let $(V, dot)$ be an Euclidean vector space and $f: V -> V$ an endomorphism in $V$. We say that $f$ is an *isometry* if it conserves dot product. Formally:
 $
