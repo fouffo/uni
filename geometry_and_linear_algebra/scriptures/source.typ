@@ -17,7 +17,7 @@
   "Linëar Algëbra"
 ) \ \ \ \ \
 // No clanker got to touch this at any point in the process. \ \ \ \ \
-by Fede Toluzzo
+by Fede /* Toluzzo */
 
 #pagebreak() // This straight up skips to the next page
 
@@ -196,6 +196,7 @@ If within a commutative ring, there exists an inverse with respect to $times.o$:
 #align(center, $forall a in A bar.v a != 0_A exists a^(-1) in A bar.v a times.o a^(-1) = u$)
 Then $(A, plus.o, times.o)$ is a *field*.
 
+#pagebreak()
 = Vector spaces
 == Geometric vectors 
 A *vector* $accent(v, arrow)$ is an *oriented segment*. It is identified by it's *direction* (the line it lays on), it's *modulus* (the length) and it's *versus* (which way it points). \
@@ -253,6 +254,7 @@ A set $G subset V$ is referred to as a *set of generators* (for the vector space
 Formally, if:
 #align(center, $forall v in V space exists space v_1, ..., v_s in G, a_1, ..., a_s in RR bar.v v = a_1 v_1 + ... + a_s v_s$)
 
+#pagebreak()
 == Bases 
 === Linear independence
 Some vectors $v_1, ..., v_s$ in a vector space $V$ are said to be linearly independent if the only linear combination which yields the zero vector is the one where each of their coefficients is null. \
@@ -300,6 +302,7 @@ Let $V_1, V_2$ be suvspaces of a vector space $V$; if their intersection $V_1 in
 As per Grassman's formula, the dimension of the direct sum is:
 #align(center, $"dim" V_1 plus.o V_2 = "dim" V_1 + "dim" V_2.$)
 
+#pagebreak()
 = Matrices
 A *matrix* is a rectangular table of numbers. We generally identify them with capital letters such as $A$,$B$, and so on. \
 A matrix with $m$ rows and $n$ columns is referred to as an $m times n$ matrix. If it's elements are part of $RR$, we will say that it is part of $RR^(m,n)$ \
@@ -402,6 +405,7 @@ Generally, a linear system comprised of $m$ equations and $n$ unknown variables 
 $)
 Where $x_1, ..., x_n$ are the unknown variables, the $a_(i j)$ are their coefficients and $b_1, ..., b_m$ are the known values. \
 
+#pagebreak()
 == Solving linear systems through Gaussian Elimination
 === Linear systems as matrix multiplication
 Every linear system can be described with a matrix multiplication. The one that we just went over would be the following:
@@ -441,6 +445,7 @@ Given $A in RR^(m, n), B in RR^(m, 1), X in RR^(n, 1)$, a linear system $A dot X
 
 The solutions of a homogenous linear system are a vector subspace of $RR^n$ and it's dimension is equal to the number of free variables in the system (which is $n - r(A)$).
 
+#pagebreak()
 = Linear applications
 A function $f$ between two vector spaces $V, W$ is called a *linear application* if "the operations are conserved". This means that sum and product should have the same effect if applied before and after the function. Formally:
 #align(center, $"let" V, W "be vector spaces and" f : V arrow W "be a function"$)
@@ -504,6 +509,7 @@ Given a vector space $V$ and two of it's bases, $B, B'$, we call $M_(B B')(id_V)
 Let $A in RR^(n,n)$, then $A$ is invertible $arrow.l.r.double r(A) = n$. \
 Two matrices, $A, B in RR^(n,n)$, are called *similar* if there is an invertible matrix $P in RR^(n,n) bar.v B = P A P^-1$, which means that they express the same endomorphism through different bases.
 
+#pagebreak()
 = The determinant
 The determinant is a linear application $"det" : RR^(n,n) -> RR$ which yields zero only if it's applied to a matrix of which the rank is not maximum. (which means that it has linearly dependent or null rows) \
 $
@@ -663,6 +669,7 @@ $
 
 // At this point the original book has dot product but it's barely explained so I'll skip it
 
+#pagebreak()
 = Eigenvectors and eigenvalues 
 Let's make an example: let $f: cs(V)_O^2 ->cs(V)_O^2$ be an endomorphism, are there any vectors $accent(v, ->) in cs(V)_O^2, accent(v, ->) != 0$ such that $f$ doesn't change their direction? Formally we can write it as follows:
 $
@@ -729,6 +736,7 @@ $
 
 If $f: V-> V, "dim" V = n$ has $n$ unique eigenvalues $lambda_1, ..., lambda_n$, then $f$ is simple, but this is not a necessary condition! 
 
+#pagebreak()
 = Euclidean vector spaces
 === What is dot product 
 Given two vectors $accent(v, ->), accent(w, ->) in cs(V)^2_O$, let $theta$ be the convex angle between them. We call *dot product* the following number:
@@ -886,11 +894,70 @@ In a symmetrical matrix in $RR^(n,n)$ eigenvectors with different eigenvalues ar
 
 A matrix is orthogonally diagonalizable if and only if it is symmetrical.
 
+#pagebreak()
 = Singular value decomposition
+Singular value decomposition allows us to turn any, yes, ANY matrix $A in RR^(m, n)$ into the product of three different matrices $U dot Sigma dot zws^t V$ :
+- $U in RR^(m, m)$ is an orthogonal matrix;
+- $Sigma in RR^(m. n)$ is a matrix with zeroes in all spots except the diagonal, with the values ${sigma_1, ...}$ on it being called *singular values*;
+- $V in RR^(n, n)$ is another orthogonal matrix.
 
+As you can see in @svd, this is equal to a rotation, a scaling in each direction a factor of $sigma_i$ and another rotation.
+
+#figure(
+  image("assets/svd.png", width: 50%),
+  caption: [ Visualization of SVD ]
+) <svd>
+
+== How to compute $U$, $Sigma$ and $V$
+First off, you may wonder how we can make square matrices, orthogonal at that, out of any rectangular matrix. Now take a look at what happens if we multiply it by it's transpose:
+$
+  A = mat(
+    1, 2, 3;
+    4, 5, 6
+  ),
+  A zws^t A = mat(
+    14, 32;
+    32, 77
+  ),
+  zws^t A A = mat(
+    17, 22, 27;
+    22, 29, 36;
+    27, 36, 45
+  )
+$
+
+Notice how both products are symmetrical matrices, cool! We'll call $A zws^t A$ "$S_L$" and $zws^t A A$ "$S_R$".
+
+Since they're symmetrical matrices, the columns (and therefore the rows aswell) that make up $S_L$ and $S_R$ are orthogonal eigenvectors. We call those that make up $S_L$ the *left singular vectors* and those that make up $S_R$ the *right singular vectors*. 
+
+Without going into detail, the eigenvalues of the singular vectors are non-negative, and if we order them from greatest to smallest we'll find that those are equal, and those that are only in one of the two matrices are zero.
+
+Take the (again, decreasingly ordered) eigenvalues, and find the square root of each one. That gives you the singular values $sigma_1, sigma_2, ...$ that make up the diagonal of the matrix $Sigma$!
+
+That's one of three, what about the rest? Well, the columns $U$ are just the left singular vectors in $S_L$ descendingly sorted by their eigenvalues, and for $V$ it's pretty much the same but with right singular vectors. (Remember to use the transpose of V though where instead the eigenvectors are it's rows.)
+
+== Compact SVD
+Remember what was said about null eigenvalues? We can get rid of every singular value of zero and every singular vector with eigenvalue zero and still be able to get back A, this allows us to save on storage and computational cost.
+
+== What do we actually need all of this for?
+The three matrices $U, Sigma$ and $V$, because of the process we go through in obtaining them, have their columns sorted by the singular values, which means that the first ones are where most of the transformation happens. For this reason, SVD is used when we want or need to 
+isolate the most important features of a matrix, such as in low rank approximation, image compression or principal component analysis.
+
+#figure(
+  image("assets/svd_img.png", width: 50%),
+  caption: [ SVD being used in image compression :3 ]
+) <compression>
+
+#pagebreak()
 = Uncovered topics:
 The following is a list of points from the original book that I did not mention here, be it because I didn't understand them or for whatever other reason. Either way you can look them up and see for yourself.
 - 7.3.2
 - Part of 7.4.1
 - 7.4.2
 - 7.4.3
+
+= Credits 
+- Alessandra Bernardi, Alessandro Gimignano, for writing "Algebra lineare e geometria analitica" from which pretty much the entirety of this is plagiarized;
+- Grant Sanderson of \@3Blue1Brown, for creating "Essence of linear algebra", a playlist which contains great visualizations of the topics discussed;
+- Dave Farina, for his videos as \@ProfessorDaveExplains
+- \@visualkernel for the visualization and explanation of SVD
