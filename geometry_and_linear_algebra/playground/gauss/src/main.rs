@@ -88,7 +88,7 @@ fn gen_mat(w: usize, h: usize) -> Vec<Vec<f32>> {
 }
 
 fn main() {
-     let mat: Vec<Vec<f32>> = gen_mat(6, 6);
+     let mat: Vec<Vec<f32>> = gen_mat(2, 2);
 //     let mat: Vec<Vec<f32>> = Vec::from([
 //        Vec::from([1.0, 2.0, 3.0, 6.0]),
 //        Vec::from([4.0, 5.0, 6.0, 15.]),
