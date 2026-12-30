@@ -1,3 +1,9 @@
+// Hello friend! If you are reading this with the intent to edit this file, here are some considerations I want to make:
+// - part of the math blocks is wrongly defined with #align, it works visually but it's inconsistent in the code;
+// - paragraphs are also inconsistent;
+// - some images should be replaced with cetz canvases.
+// If you have any spare time and feel like it, fixing these would be of help, no pressure of course.
+
 #import "@preview/cetz:0.5.3" // graphing library
 
 #set page(paper: "a5" /* not rich enough to use full pages for ts*/, margin: (outside: 1.5cm, inside: 1.5cm, y: 1.5cm)) // set outside and inside to the same value for a digital release
@@ -17,13 +23,13 @@
   "Linëar Algëbra"
 ) \ \ \ \ \
 // No clanker got to touch this at any point in the process. \ \ \ \ \
-by Fede /* Toluzzo */
+by Fede Toluzzo
 
 #pagebreak() // This straight up skips to the next page
 
-#set align(left + top)
 #set heading(numbering: "1.")
 #set page(numbering: "1")
+#set align(top + left)
 
 = Set theory
 == The symbols
@@ -61,33 +67,23 @@ There's a bunch of them, but they're important: \
 )
 \
 These symbols can be used to create statements such as the following:
-\
-#align(
-  center,
-  $forall x gt.eq 0, exists space y bar.v y^2 = x$
-)
-, which is read as 
-#set align(center)
-"For every $x$ greater than or equal to zero,\ there exists a $y$ such that $y^2$ is equal to $x$."
-#set align(left)
-and
-#align(
-  center,
-  $forall x gt.eq 0 arrow.l.r.double exists space y bar.v y^2 = x$
-)
-, which is read as 
-#set align(center)
-"$x$ greater than or equal to zero \ if and only if there exists a $y$ such that $y^2 = x$."
-#set align(left)
+$
+  forall x gt.eq 0, exists space y bar.v y^2 = x,
+$
+which is read as "For every $x$ greater than or equal to zero there exists a $y$ such that $y^2$ is equal to $x$." and
+$
+  forall x gt.eq 0 arrow.l.r.double exists space y bar.v y^2 = x,
+$
+which is read as "$x$ greater than or equal to zero if and only if there exists a $y$ such that $y^2 = x$.".
 
 == Definition
 At it's core, *a set is a collection of elements*.
 In mathematics, we use uppercase letters to indicate sets and lowercase letters to indicate their elements. \
 Example:
-#align(
-  center,
-  $A = {x bar.v x "is a word with only one vowel"}$
-)
+$
+  A = {x bar.v x "is a word with only one vowel"}
+$
+
 Every set is defined within a "universe" U. The *universe* is the *set of everything* we consider adding to our set based on the chosen property. In the previous example it would be the set of all words, from which we select only those with one vowel. \
 \
 Sets can be defined in two ways:
@@ -100,16 +96,26 @@ Sets can be defined in two ways:
 This had to be said at some point but a *tuple* is an *ordered collection of items* which we indicate with parentheses. For example the tuple (1, 2) would be different from the tuple (2, 1), unlike the sets {1, 2} and {2, 1}, which are the same.
 
 For the following examples, take into consideration these sets: \
-#align(center, $A = {1, 2}, space B = {2, 3}$)
+$
+  A = {1, 2}, space B = {2, 3}
+$
 
 - Set union ($union$) yields a set which contains all elements contained in either of the sets (or both).
-  #align(center, $A union B = {1, 2, 3}$) \
+  $
+    A union B = {1, 2, 3}
+  $
 - Set intersection ($inter$) yields a set which contains the elements which are contained within both sets. \
-  #align(center, $A inter B = {2}$) \
+  $
+    A inter B = {2}
+  $
 - Set difference ($without$) yields the first set with all elements of the second set removed. \
-  #align(center, $A without B = {1}$) \
+  $
+    A without B = {1}
+  $
 - The cartesian product ($times$) yields a set of all tuples that can be made by pairing elements of the first set with elements of the second set. \
-  #align(center, $A times B = {(1, 2), (1, 3), (2, 2), (2, 3)}$) \
+  $
+    A times B = {(1, 2), (1, 3), (2, 2), (2, 3)}
+  $
 
 == Numeric sets
 - $NN = {0, 1, 2, 3, ...}$ \
@@ -118,7 +124,7 @@ For the following examples, take into consideration these sets: \
   The set of integer numbers, which contain all natural numbers and their negative correspondants.
 - $QQ = {..., 0, ..., 3/2, ..., 2, ..., 7/3, ...}$ \
   The set of all numbers which can be represented by a fraction between two integers (which includes all integers).
-- $RR = {..., -sqrt(2), ..., pi, ...}$
+- $RR = {..., -sqrt(2), ..., pi, ...}$ \
   The set of all rational AND irrational numbers.
 
 Observations:
@@ -128,36 +134,40 @@ Observations:
 - In $QQ$ there is no such thing as a successor: between every couple of numbers there's infinitely many numbers.
 - Elements in $QQ$ can always be divided by eachother.
 - Elements in $QQ$ can be written as decimals, occasionally as infinite yet periodic.
-- $RR$ contains every possible decimal, including those that are infinite and not periodic suci as $pi$, $tau$, $e$ or $sqrt(2)$.
+- $RR$ contains every possible decimal, including those that are infinite and not periodic such as $pi$, $tau$, $e$ or $sqrt(2)$.
 
 == The induction principle
 Let $P$ be a property that makes sense $forall n in NN$. \
-If $P$ is valid for $0$ and for every $n$ it is valid for $n + 1$ then it is valid $forall n in NN$. \
+If $P$ is valid for $0$ and for every $n$ it is valid for $n + 1$ then it is valid $forall n in NN$.
 
 A more general form of the induction principle is the following: \
 Let $A subset NN, n_0 in NN$.
-If $n_0 in A$ and $n in A arrow.r.double n + 1 in A$, then $A = {x in NN bar.v x gt.eq n_0}$. \ 
+If $n_0 in A$ and $n in A arrow.r.double n + 1 in A$, then $A = {x in NN bar.v x gt.eq n_0}$.
 
 == Functions
 === Definition of functions
 Given two sets $A$ and $B$, a *function* from $A$ to $B$ is a rule that pairs one and only one element of set $B$ to each element of set $A$. \
-By convention functions are represented by lowercase letters, therefore what we described would be written as follows: \
-#align(center,
-  $f : A arrow.r B.$
-)
+By convention functions are represented by lowercase letters, therefore what we described would be written as follows:
+$
+  f : A arrow.r B.
+$
 Furthermore, if $a in A$, we will write that $f(a) = b$, which is read as "f of a is equal to b", to indicate that the function f pairs the element $b in B$ to the element $a in A$.
 
 === Compositions of functions
 If we have two functions $f : A arrow.r B, space g : B arrow.r C$, we can define the function $g compose f : A arrow.r C$, called "composition" of $g$ and $f$, defined $forall a in A$ as:
-#align(center,
-  $(g compose f)(a) = g(f(a))$
-)
+$
+  (g compose f)(a) = g(f(a))
+$
 
 === Injectivity, surjectivity and bijectivity 
 - A function is *injective* if applying it to different elements will always yield different results:
-  #align(center, $forall a_1, a_2 in A, space a_1 != a_2 arrow.r.double f(a_1) != f(a_2)$) \
+  $
+    forall a_1, a_2 in A, space a_1 != a_2 arrow.r.double f(a_1) != f(a_2)
+  $
 - A function is *surjective* if every element of $B$ is reached by an element of $A$ through the function:
-  #align(center, $forall b in B, space exists a in A bar.v f(a) = b$) \
+  $
+    forall b in B, space exists a in A bar.v f(a) = b
+  $
 - A function is *bijective* if it is both injective and surjective. (Therefore every element of A goes into every element of B.)
 
 == Operations and algebraic structures
@@ -172,58 +182,78 @@ The following are not:
 === Commutative groups 
 An algebraic structure $(A, *)$ (where $*$ is any inner operation in $A$) is called a *commutative group* if it satisfies the following properties:
 - It is associative:
-  #align(center, $forall a,b,c in A, a * (b * c) = (a * b) * c$)
+  $
+    forall a,b,c in A, a * (b * c) = (a * b) * c
+  $
 - It has a neutral element:
-  #align(center, $forall a in A space exists space u_A in A bar.v u_A * a = a * u_A = a$) 
+  $
+    forall a in A space exists space u_A in A bar.v u_A * a = a * u_A = a
+  $ 
 - There is an inverse with respect to "$*$":
-  #align(center, $forall a in A, space exists space a' in A bar.v a' * a = a * a' = u_A$) 
+  $
+    forall a in A, space exists space a' in A bar.v a' * a = a * a' = u_A
+  $ 
 - It is commutative:
-  #align(center, $forall a,b in A, a * b = b * a$) 
+  $
+    forall a,b in A, a * b = b * a
+  $ 
 For example, while $(ZZ,+)$ is a group, $(NN, +)$ isn't, because it doesn't have an inverse to the sum.
 === Rings 
 A structure $(A, plus.o, times.o)$ is a *ring* if the following are true:
 - $(A, plus.o)$ is a commutative group.
 - $A$ has a neutral element with respect to $times.o$:
-  #align(center, $forall a in A, a times.o u - u times.o a = a$)
+  $
+    forall a in A, a times.o u - u times.o a = a
+  $
 - The operation $times.o $ is associative:
-  #align(center, $forall a,b,c in A, a times.o (b times.o c) = (a times.o b) times.o c$)
+  $
+    forall a,b,c in A, a times.o (b times.o c) = (a times.o b) times.o c
+  $
 - The operation $times.o$ is distributive with respect to $plus.o$:
-  #align(center, $forall a,b,c in A, a times.o(b plus.o c) = (a times.o b) plus.o (a times.o c)$)
+  $
+    forall a,b,c in A, a times.o(b plus.o c) = (a times.o b) plus.o (a times.o c)
+  $
 === Commutative Rings
 If within a ring, $times.o$ is also commutative, it is called a *commutative ring*.
 === Field 
 If within a commutative ring, there exists an inverse with respect to $times.o$:
-#align(center, $forall a in A bar.v a != 0_A exists a^(-1) in A bar.v a times.o a^(-1) = u$)
+$
+  forall a in A bar.v a != 0_A exists a^(-1) in A bar.v a times.o a^(-1) = u
+$
 Then $(A, plus.o, times.o)$ is a *field*.
 
-#pagebreak()
 = Vector spaces
 == Geometric vectors 
 A *vector* $accent(v, arrow)$ is an *oriented segment*. It is identified by it's *direction* (the line it lays on), it's *modulus* (the length) and it's *versus* (which way it points). \
 The *modulus* of a vector is a *real number* $gt.eq 0$. A vector with a *modulus of zero* is referred to as "null" or *"zero" vector* and it is indicated with $0$. Zero vectors don't have a defined direction or modulus. \ \
 
-Let's consider actual vectors: let $V^1_O, V^2_O$ and $V^3_O$ be the sets of vectors applied in a point O on, respectively, a line, a plane and a space.
+Let's consider actual vectors: let $cs(V)^1_O, cs(V)^2_O$ and $cs(V)^3_O$ be the sets of vectors applied in a point O on, respectively, a line, a plane and a space.
 
 === Vector sum
 We can define a sum operation between vectors as follows:
-- $forall accent(v, arrow), accent(w, arrow) in V^1_O$ as the vector that has the *same versus as the longest* between $accent(v, arrow)$ and $accent(w, arrow)$ and as *module* the *sum of their module* $| accent(v, arrow) | + | accent(w, arrow) |$ if they share the same verse *or it's difference* $| | accent(v, arrow) | - | accent(w, arrow) | |$ if their verse is opposite;
-- In $V^2_O$ and $V^3_O$ in the *same manner if* the two vectors have the *same direction*, *otherwise* through the *parallelogram rule* you can see in @parallelogram.
+- $forall accent(v, arrow), accent(w, arrow) in cs(V)^1_O$ as the vector that has the *same versus as the longest* between $accent(v, arrow)$ and $accent(w, arrow)$ and as *module* the *sum of their module* $| accent(v, arrow) | + | accent(w, arrow) |$ if they share the same verse *or it's difference* $| | accent(v, arrow) | - | accent(w, arrow) | |$ if their verse is opposite;
+- In $cs(V)^2_O$ and $cs(V)^3_O$ in the *same manner if* the two vectors have the *same direction*, *otherwise* through the *parallelogram rule* you can see in @parallelogram.
+
+// TODO: replace with cetz
 #figure(
   image("assets/parallelogram.jpg", width: 50%),
-  caption: [The rule o algo],
+  caption: [The rule],
 ) <parallelogram>
-You may notice that this makes $(V^i_O,+)$ a *commutative group* where the neutral element is the *zero vector* and the inverse of a vector is the same vector with the opposite verse (shocking, I know). \
+You may notice that this makes $(cs(V)^i_O,+)$ a *commutative group* where the neutral element is the *zero vector* and the inverse of a vector is the same vector with the opposite verse (shocking, I know).
 
 === Multiplication by scalar
-We can define an external operation between vectors of $V^i_O$ and *scalars* (real numbers) called *multiplication by scalars*. \ \
-$forall accent(v, arrow) in V^i_O, forall a in RR$ we define $a accent(v, arrow)$ as the vector with the following properties:
+We can define an external operation between vectors of $cs(V)^i_O$ and *scalars* (real numbers) called *multiplication by scalars*.
+
+$forall accent(v, arrow) in cs(V)^i_O, forall a in RR$ we define $a accent(v, arrow)$ as the vector with the following properties:
 - same direction as $accent(v, arrow)$;
 - modulus equal to the product of the moduli $| a | | accent(v, arrow) |$;
 - versus identical to that of $accent(v, arrow)$ if $a gt 0$, opposite otherwise.
 
 === Tuples 
-Let's now consider a very similar algebraic structure; sets which are defined as follows: \ \
-#align(center, $RR^n = { ( a_1, a_2, ..., a_n ) bar.v a_i in RR and i = 1, ..., n }$) \
+Let's now consider a very similar algebraic structure; sets which are defined as follows:
+$
+  RR^n = { ( a_1, a_2, ..., a_n ) bar.v a_i in RR and i = 1, ..., n }
+$
 
 We can define sum and scalar multiplication in a similar manner to how we did for vectors, which is as follows: \
 #align(center, $forall ( a_1, ..., a_n), (b_1, ..., b_n) in RR^n, forall lambda in RR$)
@@ -254,7 +284,6 @@ A set $G subset V$ is referred to as a *set of generators* (for the vector space
 Formally, if:
 #align(center, $forall v in V space exists space v_1, ..., v_s in G, a_1, ..., a_s in RR bar.v v = a_1 v_1 + ... + a_s v_s$)
 
-#pagebreak()
 == Bases 
 === Linear independence
 Some vectors $v_1, ..., v_s$ in a vector space $V$ are said to be linearly independent if the only linear combination which yields the zero vector is the one where each of their coefficients is null. \
@@ -302,7 +331,6 @@ Let $V_1, V_2$ be suvspaces of a vector space $V$; if their intersection $V_1 in
 As per Grassman's formula, the dimension of the direct sum is:
 #align(center, $"dim" V_1 plus.o V_2 = "dim" V_1 + "dim" V_2.$)
 
-#pagebreak()
 = Matrices
 A *matrix* is a rectangular table of numbers. We generally identify them with capital letters such as $A$,$B$, and so on. \
 A matrix with $m$ rows and $n$ columns is referred to as an $m times n$ matrix. If it's elements are part of $RR$, we will say that it is part of $RR^(m,n)$ \
@@ -356,9 +384,9 @@ For simplicity, from now on I will be indicating$space ^t A$ as $A'$.
 
 == Rows and columns
 Every row of an $m times n$ matrix can be considered to be a $RR^n$ vector, same with columns and $RR^m$. \
-Let $A in RR^(m, n)$, let $R_1, ..., R_m in RR^n$ be the vectors made from it's rows and $C_1, ..., C_n in RR^m$ be those made from it's columns. \
-- The *space of the rows* of $A$ is said to be he vector subspace $R(A) = chevron.l R_1, ..., R_m chevron.r subset.eq RR^n$
-- The *space of the columns* of $A$ is said to be he vector subspace $C(A) = chevron.l C_1, ..., C_n chevron.r subset.eq RR^m$
+Let $A in RR^(m, n)$, let $cs(R)_1, ..., cs(R)_m in RR^n$ be the vectors made from it's rows and $cs(C)_1, ..., cs(C)_n in RR^m$ be those made from it's columns. \
+- The *space of the rows* of $A$ is said to be he vector subspace $cs(R)(A) = chevron.l cs(R)_1, ..., cs(R)_m chevron.r subset.eq RR^n$
+- The *space of the columns* of $A$ is said to be he vector subspace $cs(C)(A) = chevron.l cs(C)_1, ..., cs(C)_n chevron.r subset.eq RR^m$
 
 == Matrix product
 Given two matrices, say, $A$ and $B$, we can multiply them to get a matrix $C$ if the number of columns of the first one is the same as the number of rows of the second one.
@@ -405,7 +433,6 @@ Generally, a linear system comprised of $m$ equations and $n$ unknown variables 
 $)
 Where $x_1, ..., x_n$ are the unknown variables, the $a_(i j)$ are their coefficients and $b_1, ..., b_m$ are the known values. \
 
-#pagebreak()
 == Solving linear systems through Gaussian Elimination
 === Linear systems as matrix multiplication
 Every linear system can be described with a matrix multiplication. The one that we just went over would be the following:
@@ -445,7 +472,6 @@ Given $A in RR^(m, n), B in RR^(m, 1), X in RR^(n, 1)$, a linear system $A dot X
 
 The solutions of a homogenous linear system are a vector subspace of $RR^n$ and it's dimension is equal to the number of free variables in the system (which is $n - r(A)$).
 
-#pagebreak()
 = Linear applications
 A function $f$ between two vector spaces $V, W$ is called a *linear application* if "the operations are conserved". This means that sum and product should have the same effect if applied before and after the function. Formally:
 #align(center, $"let" V, W "be vector spaces and" f : V arrow W "be a function"$)
@@ -509,7 +535,6 @@ Given a vector space $V$ and two of it's bases, $B, B'$, we call $M_(B B')(id_V)
 Let $A in RR^(n,n)$, then $A$ is invertible $arrow.l.r.double r(A) = n$. \
 Two matrices, $A, B in RR^(n,n)$, are called *similar* if there is an invertible matrix $P in RR^(n,n) bar.v B = P A P^-1$, which means that they express the same endomorphism through different bases.
 
-#pagebreak()
 = The determinant
 The determinant is a linear application $"det" : RR^(n,n) -> RR$ which yields zero only if it's applied to a matrix of which the rank is not maximum. (which means that it has linearly dependent or null rows) \
 $
@@ -669,7 +694,6 @@ $
 
 // At this point the original book has dot product but it's barely explained so I'll skip it
 
-#pagebreak()
 = Eigenvectors and eigenvalues 
 Let's make an example: let $f: cs(V)_O^2 ->cs(V)_O^2$ be an endomorphism, are there any vectors $accent(v, ->) in cs(V)_O^2, accent(v, ->) != 0$ such that $f$ doesn't change their direction? Formally we can write it as follows:
 $
@@ -736,7 +760,6 @@ $
 
 If $f: V-> V, "dim" V = n$ has $n$ unique eigenvalues $lambda_1, ..., lambda_n$, then $f$ is simple, but this is not a necessary condition! 
 
-#pagebreak()
 = Euclidean vector spaces
 === What is dot product 
 Given two vectors $accent(v, ->), accent(w, ->) in cs(V)^2_O$, let $theta$ be the convex angle between them. We call *dot product* the following number:
@@ -894,7 +917,6 @@ In a symmetrical matrix in $RR^(n,n)$ eigenvectors with different eigenvalues ar
 
 A matrix is orthogonally diagonalizable if and only if it is symmetrical.
 
-#pagebreak()
 = Singular value decomposition
 Singular value decomposition allows us to turn any, yes, ANY matrix $A in RR^(m, n)$ into the product of three different matrices $U dot Sigma dot zws^t V$ :
 - $U in RR^(m, m)$ is an orthogonal matrix;
@@ -948,9 +970,9 @@ isolate the most important features of a matrix, such as in low rank approximati
   caption: [ SVD being used in image compression :3 ]
 ) <compression>
 
-#pagebreak()
-= Uncovered topics:
+= Skipped topics:
 The following is a list of points from the original book that I did not mention here, be it because I didn't understand them or for whatever other reason. Either way you can look them up and see for yourself.
+- 5.4.3
 - 7.3.2
 - Part of 7.4.1
 - 7.4.2
